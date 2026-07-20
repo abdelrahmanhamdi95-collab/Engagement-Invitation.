@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Abdel-Rahman &amp; MennaAllah — Wedding Day</title>
+<meta name="description" content="Abdel-Rahman &amp; MennaAllah — 07.08.26. Join us for an evening of love, laughter, duas, and unforgettable memories as we begin our forever." />
+
+<!-- Google Fonts: Playfair Display / Tangerine / Cormorant Garamond / Jost / Amiri (Arabic) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-monogram">A&amp;M</div>
+    <div class="preloader-bar"><span></span></div>
+    <div class="preloader-label">Loading our story…</div>
+  </div>
+</div>
+
+<!-- ============ AMBIENT PARTICLE CANVAS (petals + sparkles, runs full page) ============ -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ============ MUSIC CONTROL ============ -->
+<button id="music-toggle" aria-label="Toggle music" class="glass-btn">
+  <svg class="icon-note" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+  <span class="music-bars"><i></i><i></i><i></i></span>
+</button>
+<!-- Background piano track (Einaudi – Divenire), as used on the couple's original invitation -->
+<audio id="bg-audio" src="https://pub-4dc8201144ca418fb604349c73e8c724.r2.dev/Einaudi_ Divenire (1) (1).mp3" preload="none" loop></audio>
+
+<!-- ============ NAV DOTS ============ -->
+<nav id="section-nav" aria-label="Section navigation">
+  <ul>
+    <li data-target="#hero" class="active"><span></span><em>Welcome</em></li>
+    <li data-target="#verses"><span></span><em>Blessing</em></li>
+    <li data-target="#countdown"><span></span><em>Countdown</em></li>
+    <li data-target="#venue"><span></span><em>Venue</em></li>
+    <li data-target="#rsvp"><span></span><em>RSVP</em></li>
+  </ul>
+</nav>
+
+<main id="scroll-container">
+
+  <!-- ============================================================ -->
+  <!-- HERO — Italian garden gazebo scene, golden hour, sunset lake -->
+  <!-- ============================================================ -->
+  <section id="hero" class="section hero">
+    <div class="hero-scene" id="hero-scene">
+      <!-- sky -->
+      <div class="sky"></div>
+      <div class="sun-glow"></div>
+      <!-- clouds -->
+      <div class="clouds">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+      </div>
+      <!-- birds -->
+      <svg class="birds" viewBox="0 0 400 100" preserveAspectRatio="none">
+        <path class="bird b1" d="M0 5 Q 5 -3 10 5 Q 15 -3 20 5" fill="none" stroke="#5b432b" stroke-width="1.2"/>
+        <path class="bird b2" d="M0 5 Q 5 -3 10 5 Q 15 -3 20 5" fill="none" stroke="#5b432b" stroke-width="1.2"/>
+        <path class="bird b3" d="M0 5 Q 5 -3 10 5 Q 15 -3 20 5" fill="none" stroke="#5b432b" stroke-width="1.2"/>
+      </svg>
+      <!-- distant hills -->
+      <div class="hills"></div>
+      <!-- lake with sunset reflection -->
+      <div class="lake">
+        <div class="lake-glow"></div>
+        <div class="lake-shimmer"></div>
+      </div>
+      <!-- gazebo illustration -->
+      <svg class="gazebo" viewBox="0 0 900 620" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="marble" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fffaf0"/>
+            <stop offset="100%" stop-color="#e8d9bd"/>
+          </linearGradient>
+          <linearGradient id="marbleShade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#d8c39c"/>
+            <stop offset="100%" stop-color="#fdf3df"/>
+          </linearGradient>
+        </defs>
+        <!-- steps -->
+        <ellipse cx="450" cy="600" rx="420" ry="20" fill="url(#marble)" opacity="0.9"/>
+        <ellipse cx="450" cy="580" rx="360" ry="18" fill="url(#marble)"/>
+        <ellipse cx="450" cy="560" rx="300" ry="16" fill="url(#marble)"/>
+        <!-- dome -->
+        <path d="M300 190 Q450 60 600 190 Z" fill="url(#marbleShade)"/>
+        <ellipse cx="450" cy="190" rx="150" ry="22" fill="#f4e8cc"/>
+        <circle cx="450" cy="80" r="10" fill="#d9c093"/>
+        <!-- columns -->
+        <g fill="url(#marbleShade)">
+          <rect x="320" y="205" width="20" height="345" rx="4"/>
+          <rect x="392" y="205" width="20" height="345" rx="4"/>
+          <rect x="488" y="205" width="20" height="345" rx="4"/>
+          <rect x="560" y="205" width="20" height="345" rx="4"/>
+        </g>
+        <g fill="#fffaf0">
+          <rect x="316" y="196" width="28" height="12" rx="2"/>
+          <rect x="388" y="196" width="28" height="12" rx="2"/>
+          <rect x="484" y="196" width="28" height="12" rx="2"/>
+          <rect x="556" y="196" width="28" height="12" rx="2"/>
+        </g>
+        <!-- back arch subtle -->
+        <path d="M355 550 Q450 470 545 550" fill="none" stroke="#e9dcbf" stroke-width="3" opacity="0.6"/>
+      </svg>
+
+      <!-- flower arrangements along steps -->
+      <div class="flowers fl-left"></div>
+      <div class="flowers fl-right"></div>
+
+      <!-- bride & groom — the couple's own illustration, framed to match their card's cream backdrop -->
+      <div class="couple">
+        <div class="couple-frame">
+          <img class="couple-photo" src="https://i.postimg.cc/DZY96xhw/Whats-App-Image-2026-07-18-at-1-38-58-PM-(1).jpg" alt="Abdel-Rahman and MennaAllah, illustrated from behind" />
+        </div>
+      </div>
+
+      <!-- falling petals layer -->
+      <div class="petals-css">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="hero-vignette"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow reveal-line">Wedding Day</p>
+      <h1 class="couple-names">
+        <span class="name-a reveal-name">Abdel-Rahman</span>
+        <span class="amp reveal-name">&amp;</span>
+        <span class="name-b reveal-name">MennaAllah</span>
+      </h1>
+      <p class="date reveal-line">07 . 08 . 26</p>
+      <button class="cta-scroll" id="begin-journey">
+        <span>Begin the Journey</span>
+        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z"/></svg>
+      </button>
+    </div>
+
+    <div class="scroll-hint">
+      <span class="line"></span>
+      <span class="txt">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VERSES / BLESSING -->
+  <!-- ============================================================ -->
+  <section id="verses" class="section verses-section">
+    <div class="section-inner center">
+      <p class="bismillah reveal-up">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="verses-text reveal-up">Two Souls<br>One destiny<br>A Lifetime written by Allah</p>
+      <p class="welcome-text reveal-up">Dear Friends and Family<br>Join us for an evening of love, laughter, duas, and unforgettable memories as we begin our forever.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- COUNTDOWN -->
+  <!-- ============================================================ -->
+  <section id="countdown" class="section countdown-section">
+    <div class="section-inner center">
+      <p class="eyebrow reveal-up">Save the Date</p>
+      <h2 class="section-title reveal-up">The Celebration Begins In</h2>
+      <div class="countdown-grid reveal-up" id="countdown-grid" data-date="2026-08-07T16:00:00">
+        <div class="count-card">
+          <span class="count-num" id="cd-days">00</span>
+          <span class="count-label">Days</span>
+        </div>
+        <div class="count-card">
+          <span class="count-num" id="cd-hours">00</span>
+          <span class="count-label">Hours</span>
+        </div>
+        <div class="count-card">
+          <span class="count-num" id="cd-mins">00</span>
+          <span class="count-label">Minutes</span>
+        </div>
+        <div class="count-card">
+          <span class="count-num" id="cd-secs">00</span>
+          <span class="count-label">Seconds</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VENUE / LOCATION -->
+  <!-- ============================================================ -->
+  <section id="venue" class="section venue">
+    <div class="section-inner">
+      <p class="eyebrow reveal-up center-text">Find Us</p>
+      <h2 class="section-title reveal-up center-text">Location</h2>
+      <p class="venue-copy reveal-up center-text">"Basata Land" Hall — Dontit City, Mit Ghamr</p>
+
+      <div class="map-card reveal-up">
+        <div class="map-frame">
+          <iframe
+            title="Venue location map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3431.0778833026816!2d31.321613900000003!3d30.688084699999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f7eb1ba547fce9%3A0x383a199ea0f5927b!2z2KjYs9in2LfYqSDZhNin2YbYrw!5e0!3m2!1sen!2seg!4v1784290421365!5m2!1sen!2seg"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="map-info">
+          <h3>"Basata Land" Hall</h3>
+          <p>Dontit City — Mit Ghamr<br>Open in Maps for directions and parking.</p>
+          <a class="cta-outline" href="https://www.google.com/maps/search/?api=1&query=30.6880847,31.3216139" target="_blank" rel="noopener">
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- RSVP -->
+  <!-- ============================================================ -->
+  <section id="rsvp" class="section rsvp">
+    <div class="section-inner center">
+      <p class="eyebrow reveal-up">Kindly Respond</p>
+      <h2 class="section-title reveal-up">Confirm Your Attendance</h2>
+      <p class="rsvp-copy reveal-up">To help us prepare for a joyful celebration, kindly confirm your attendance.<br>Please RSVP before August 09.</p>
+
+      <form id="rsvp-form" class="rsvp-card reveal-up" novalidate>
+        <div class="field field-full">
+          <label for="rsvp-name">Your Name</label>
+          <input type="text" id="rsvp-name" name="name" required placeholder="Your name">
+        </div>
+
+        <div class="field field-full">
+          <label>Will you be attending?</label>
+          <div class="radio-options">
+            <label><input type="radio" name="attending" value="accepts" required> Accepts with pleasure</label>
+            <label><input type="radio" name="attending" value="declines"> Declines with regret</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rsvp-guests">Number of Guests Attending</label>
+          <input type="number" id="rsvp-guests" name="guests" min="1" value="1">
+        </div>
+
+        <div class="field">
+          <label for="rsvp-song">A Song That Gets You Dancing</label>
+          <input type="text" id="rsvp-song" name="song" placeholder="Optional">
+        </div>
+
+        <div class="field field-full">
+          <div class="toggle-row">
+            <input type="checkbox" id="rsvp-children-toggle" name="childrenAttending">
+            <label for="rsvp-children-toggle">Children Attending</label>
+          </div>
+          <div class="helper-text">Please include names and ages.</div>
+          <input type="text" id="rsvp-children-names" name="childrenNames" placeholder="Names and ages" style="margin-top:8px; display:none;">
+        </div>
+
+        <button type="submit" class="cta-scroll rsvp-submit">
+          <span id="rsvp-submit-label">Submit</span>
+        </button>
+        <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Success overlay -->
+      <div class="rsvp-success" id="rsvp-success" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="80" height="80">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2" class="success-circle"/>
+          <path d="M28 52 L44 68 L74 34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="success-check"/>
+        </svg>
+        <h3>Thank You</h3>
+        <p>Hope to see you there!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================================ -->
+  <section id="thankyou" class="section thankyou">
+    <div class="section-inner center">
+      <div class="monogram reveal-up">A&amp;M</div>
+      <div class="footer-line reveal-up">Abdel-Rahman and MennaAllah</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ SCRIPTS ============ -->
+<!-- Lenis smooth scroll -->
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
